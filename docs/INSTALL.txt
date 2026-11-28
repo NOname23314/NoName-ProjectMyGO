@@ -1,0 +1,6 @@
+﻿NoName_ProjectMyGO_beta1.1
+==========================
+安装：
+1. 关闭游戏（Nuclear Option）
+2. 解压到游戏根目录，覆盖 BepInEx 文件夹
+3. 启动游戏
