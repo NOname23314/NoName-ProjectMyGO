@@ -387,7 +387,7 @@ internal static class AIMAnonRegistrar
 #if CJK_ZH
 [BepInPlugin("com.noname.mygo.zh", "NoName_ProjectMyGO_beta1.1_ZhVer", "1.1.0")]
 #else
-[BepInPlugin("com.noname.mygo.us", "NoName_ProjectMyGO_beta1.1_UsVer", "1.1.0")]
+[BepInPlugin("com.noname.mygo.en", "NoName_ProjectMyGO_beta1.1_EnVer", "1.1.0")]
 #endif
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -1000,34 +1000,34 @@ public sealed class Plugin : BaseUnityPlugin
 	{
 		if (showDebugPanel)
 		{
-			GUI.Box(new Rect(20f, 80f, 320f, 330f), "AAM 调试 (F10)");
-			GUI.Label(new Rect(35f, 105f, 300f, 22f), "Soyo 发射次数：" + soyoLaunchCount);
-			GUI.Label(new Rect(35f, 128f, 300f, 22f), "彩蛋已触发：" + (soyoTriggered ? "是" : "否"));
-			GUI.Label(new Rect(35f, 151f, 300f, 22f), "满足条件：" + ((soyoLaunchCount > 5 && !soyoTriggered) ? "是" : "否"));
-			if (GUI.Button(new Rect(35f, 180f, 290f, 26f), "强制下次 Soyo 触发核弹"))
+			GUI.Box(new Rect(20f, 80f, 320f, 330f), L10n.T("AAM 调试 (F10)", "AAM Debug (F10)"));
+			GUI.Label(new Rect(35f, 105f, 300f, 22f), L10n.T("Soyo 发射次数：", "Soyo launches: ") + soyoLaunchCount);
+			GUI.Label(new Rect(35f, 128f, 300f, 22f), L10n.T("彩蛋已触发：", "Egg triggered: ") + (soyoTriggered ? L10n.T("是", "Yes") : L10n.T("否", "No")));
+			GUI.Label(new Rect(35f, 151f, 300f, 22f), L10n.T("满足条件：", "Condition met: ") + ((soyoLaunchCount > 5 && !soyoTriggered) ? L10n.T("是", "Yes") : L10n.T("否", "No")));
+			if (GUI.Button(new Rect(35f, 180f, 290f, 26f), L10n.T("强制下次 Soyo 触发核弹", "Force next Soyo nuke")))
 			{
 				soyoTriggered = false;
 				soyoTriggerPending = true;
 			}
-			if (GUI.Button(new Rect(35f, 212f, 290f, 26f), "重置计数器 / 彩蛋"))
+			if (GUI.Button(new Rect(35f, 212f, 290f, 26f), L10n.T("重置计数器 / 彩蛋", "Reset counter / egg")))
 			{
 				soyoLaunchCount = 0;
 				soyoTriggered = false;
 				soyoTriggerPending = false;
 			}
-			if (GUI.Button(new Rect(35f, 244f, 92f, 26f), "试听 Soyo_01"))
+			if (GUI.Button(new Rect(35f, 244f, 92f, 26f), L10n.T("试听 Soyo_01", "Preview Soyo_01")))
 			{
 				PlayTestClip(soyoClip);
 			}
-			if (GUI.Button(new Rect(132f, 244f, 92f, 26f), "试听 Soyo_02"))
+			if (GUI.Button(new Rect(132f, 244f, 92f, 26f), L10n.T("试听 Soyo_02", "Preview Soyo_02")))
 			{
 				PlayTestClip(soyoClip2);
 			}
-			if (GUI.Button(new Rect(229f, 244f, 92f, 26f), "试听 Soyo_03"))
+			if (GUI.Button(new Rect(229f, 244f, 92f, 26f), L10n.T("试听 Soyo_03", "Preview Soyo_03")))
 			{
 				PlayTestClip(soyoClip3);
 			}
-			if (GUI.Button(new Rect(35f, 278f, 290f, 26f), "立即核爆上一枚 Soyo") && (UnityEngine.Object)(object)lastSoyoMissile != null)
+			if (GUI.Button(new Rect(35f, 278f, 290f, 26f), L10n.T("立即核爆上一枚 Soyo", "Nuke last Soyo")) && (UnityEngine.Object)(object)lastSoyoMissile != null)
 			{
 				DetonateNuke(lastSoyoMissile);
 			}

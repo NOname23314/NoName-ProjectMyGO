@@ -394,18 +394,18 @@ public sealed class MyGOTune : MonoBehaviour
     {
         if (!showPanel) return;
         float x = Mathf.Max(360f, Screen.width - 520f);
-        GUI.Box(new Rect(x, 80f, 500f, 450f), "AAM 监控 / 调试 (F10)");
+        GUI.Box(new Rect(x, 80f, 500f, 450f), L10n.T("AAM 监控 / 调试 (F10)", "AAM Monitor / Debug (F10)"));
 
         bool off = EggOff();
-        if (GUI.Button(new Rect(x + 15f, 105f, 230f, 26f), "彩蛋开关：" + (off ? "关" : "开")))
+        if (GUI.Button(new Rect(x + 15f, 105f, 230f, 26f), L10n.T("彩蛋开关：", "Egg: ") + (off ? L10n.T("关", "Off") : L10n.T("开", "On"))))
             SetEgg(off);
-        if (GUI.Button(new Rect(x + 255f, 105f, 230f, 26f), "数据监测：" + (showMonitor ? "开" : "关")))
+        if (GUI.Button(new Rect(x + 255f, 105f, 230f, 26f), L10n.T("数据监测：", "Monitor: ") + (showMonitor ? L10n.T("开", "On") : L10n.T("关", "Off"))))
             showMonitor = !showMonitor;
 
-        string[] cats = { "全部导弹", "本机导弹", "具体类型" };
-        if (GUI.Button(new Rect(x + 15f, 137f, 230f, 26f), "分类：" + cats[category]))
+        string[] cats = { L10n.T("全部导弹", "All missiles"), L10n.T("本机导弹", "Player missiles"), L10n.T("具体类型", "Specific type") };
+        if (GUI.Button(new Rect(x + 15f, 137f, 230f, 26f), L10n.T("分类：", "Category: ") + cats[category]))
             category = (category + 1) % cats.Length;
-        if (category == 2 && GUI.Button(new Rect(x + 255f, 137f, 230f, 26f), "类型：" + OurNames[typeIndex]))
+        if (category == 2 && GUI.Button(new Rect(x + 255f, 137f, 230f, 26f), L10n.T("类型：", "Type: ") + OurNames[typeIndex]))
             typeIndex = (typeIndex + 1) % OurNames.Length;
 
         if (showMonitor)
@@ -435,7 +435,7 @@ public sealed class MyGOTune : MonoBehaviour
             var rb = m.GetComponent<Rigidbody>();
             float kt = rb != null ? rb.velocity.magnitude * 1.94384f : 0f;
             float altFt = m.transform.position.y * 3.28084f;
-            string target = "无";
+            string target = L10n.T("无", "None");
             try
             {
                 var t = Traverse.Create(m).Field("target").GetValue<Unit>();
@@ -443,9 +443,9 @@ public sealed class MyGOTune : MonoBehaviour
             }
             catch { }
             sb.AppendLine(m.unitName + "  [" + (m.definition != null ? m.definition.jsonKey : "?") + "]");
-            sb.AppendLine("  速度 " + kt.ToString("F0") + "kt  高度 " + altFt.ToString("F0") + "ft  目标 " + target);
+            sb.AppendLine(L10n.T("  速度 ", "  Speed ") + kt.ToString("F0") + L10n.T("kt  高度 ", "kt  Alt ") + altFt.ToString("F0") + L10n.T("ft  目标 ", "ft  Target ") + target);
         }
-        if (shown == 0) sb.AppendLine("暂无匹配导弹（场景内 Missile 总数 " + all.Length + "）");
+        if (shown == 0) sb.AppendLine(L10n.T("暂无匹配导弹（场景内 Missile 总数 ", "No matching missiles (scene total ") + all.Length + "）");
         return sb.ToString();
     }
 }
