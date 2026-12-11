@@ -385,9 +385,9 @@ internal static class AIMAnonRegistrar
 	}
 }
 #if CJK_ZH
-[BepInPlugin("com.noname.mygo.zh", "NoName_ProjectMyGO_beta1.1_ZhVer", "1.1.0")]
+[BepInPlugin("com.noname.mygo.zh", "NoName_ProjectMyGO_beta1.2_ZhVer", "1.2.0")]
 #else
-[BepInPlugin("com.noname.mygo.en", "NoName_ProjectMyGO_beta1.1_EnVer", "1.1.0")]
+[BepInPlugin("com.noname.mygo.en", "NoName_ProjectMyGO_beta1.2_EnVer", "1.2.0")]
 #endif
 public sealed class Plugin : BaseUnityPlugin
 {
